@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Base reset & font                                                    */
+/* ------------------------------------------------------------------ */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system,
+      BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-slate-800 min-h-screen;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reusable component classes                                           */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-primary text-white font-medium text-sm
+           hover:bg-primary-600 active:bg-primary-700
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-colors duration-150 focus:outline-none
+           focus:ring-2 focus:ring-primary-300 focus:ring-offset-1;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-white text-slate-700 font-medium text-sm border border-border
+           hover:bg-slate-50 active:bg-slate-100
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-colors duration-150 focus:outline-none
+           focus:ring-2 focus:ring-slate-200 focus:ring-offset-1;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-lg
+           bg-red-50 text-red-600 font-medium text-sm border border-red-200
+           hover:bg-red-100 active:bg-red-200
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-colors duration-150 focus:outline-none
+           focus:ring-2 focus:ring-red-200 focus:ring-offset-1;
+  }
+
+  .card {
+    @apply bg-card rounded-xl border border-border shadow-card;
+  }
+
+  .input-base {
+    @apply w-full px-3 py-2 rounded-lg border border-border bg-white text-slate-800
+           placeholder:text-slate-400 text-sm
+           focus:outline-none focus:ring-2 focus:ring-primary-300 focus:border-primary
+           transition-colors duration-150;
+  }
+
+  .select-base {
+    @apply w-full px-3 py-2 rounded-lg border border-border bg-white text-slate-800
+           text-sm cursor-pointer
+           focus:outline-none focus:ring-2 focus:ring-primary-300 focus:border-primary
+           transition-colors duration-150 appearance-none;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-green {
+    @apply badge bg-green-100 text-green-700;
+  }
+
+  .badge-yellow {
+    @apply badge bg-yellow-100 text-yellow-700;
+  }
+
+  .badge-orange {
+    @apply badge bg-orange-100 text-orange-700;
+  }
+
+  .badge-blue {
+    @apply badge bg-blue-100 text-blue-700;
+  }
+
+  .badge-slate {
+    @apply badge bg-slate-100 text-slate-600;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-slate-700 mb-1;
+  }
+
+  .spinner {
+    @apply animate-spin rounded-full border-2 border-slate-200 border-t-primary;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                            */
+/* ------------------------------------------------------------------ */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Chat message markdown-like styling                                   */
+/* ------------------------------------------------------------------ */
+.chat-ai-content {
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+.chat-ai-content p + p {
+  margin-top: 0.5rem;
+}
+
+.chat-ai-content strong {
+  font-weight: 600;
+}
+
+/* Highlight for search terms */
+mark.search-highlight {
+  background-color: #fef08a;
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
